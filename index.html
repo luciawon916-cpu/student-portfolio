@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta name="description" content="가톨릭대학교 회계학과 박채원의 기업 회계·재무 직무 포트폴리오">
+  <title>박채원 | Accounting & Finance Portfolio</title>
+  <style>
+    :root {
+      --cream: #f5f1e7;
+      --paper: #fffdf7;
+      --green: #173f32;
+      --green-2: #285b49;
+      --sage: #dce6d8;
+      --sage-2: #edf1e8;
+      --ink: #26352e;
+      --muted: #718078;
+      --line: #dce2d7;
+      --accent: #d5a66d;
+      --shadow: 0 18px 45px rgba(28, 59, 46, .09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0; background: var(--cream); color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.7; word-break: keep-all;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; background: rgba(245,241,231,.92);
+      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(23,63,50,.09);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--green); font-weight: 850; letter-spacing: -.04em; font-size: 1.2rem; }
+    .brand span { color: #9aab9e; font-weight: 500; font-size: .78rem; margin-left: 8px; letter-spacing: .04em; }
+    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .9rem; color: #52635a; }
+    .nav-links a:hover { color: var(--green); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--paper); color: var(--green); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    .hero { padding: 82px 0 76px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 44px; }
+    .eyebrow { color: var(--green-2); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { color: var(--green); font-size: clamp(2.6rem, 5vw, 4.65rem); line-height: 1.13; letter-spacing: -.065em; margin: 17px 0 22px; }
+    h1 em { font-style: normal; color: #78917e; }
+    .hero-copy { max-width: 540px; color: #5e6c63; font-size: 1.04rem; }
+    .hero-copy strong { color: var(--green); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid var(--green); border-radius: 999px; padding: 12px 20px;
+      cursor: pointer; font-weight: 750; font-size: .9rem; transition: background .2s, color .2s;
+    }
+    .btn-primary { background: var(--green); color: white; }
+    .btn-primary:hover { background: var(--green-2); }
+    .btn-outline { color: var(--green); background: transparent; }
+    .btn-outline:hover { background: var(--sage); }
+    .hero-note { margin-top: 22px; color: #8a958c; font-size: .78rem; }
+    .scene-wrap { min-width: 0; }
+    .scene-motion {
+      width: 100%; max-width: 530px; margin: 0 auto; transform-origin: center;
+      will-change: transform; touch-action: pan-y; overflow: visible;
+    }
+    .scene-motion svg { display: block; width: 100%; height: auto; overflow: visible; }
+    .scene-caption { color: #738177; font-size: .78rem; text-align: center; margin: 9px 10px 0; }
+    .motion-controls { display: flex; justify-content: center; margin-top: 12px; }
+    .motion-toggle {
+      background: transparent; color: var(--green-2); border: 1px solid #cbd7ca;
+      border-radius: 999px; padding: 7px 13px; font-size: .78rem; cursor: pointer;
+    }
+    .motion-toggle:hover { background: var(--sage-2); }
+    section { padding: 78px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .section-kicker { color: #829286; font-size: .75rem; font-weight: 850; letter-spacing: .15em; }
+    h2 { margin: 6px 0 0; color: var(--green); font-size: clamp(1.8rem, 3vw, 2.55rem); letter-spacing: -.05em; line-height: 1.2; }
+    .section-desc { color: var(--muted); max-width: 470px; font-size: .92rem; margin: 0; }
+    .about { background: var(--paper); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .about-text { color: #647168; }
+    .about-text strong { color: var(--green); }
+    .info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+    .info-item { padding: 15px 17px; background: var(--sage-2); border-radius: 13px; }
+    .info-item small { display: block; color: #829087; font-size: .72rem; margin-bottom: 3px; }
+    .info-item b { color: var(--green); font-size: .91rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card {
+      display: flex; flex-direction: column; background: var(--paper); border: 1px solid #e8e9df;
+      border-radius: 18px; padding: 24px; min-height: 290px; box-shadow: 0 8px 25px rgba(28,59,46,.035);
+    }
+    .project-no { color: #9aab9e; font-size: .75rem; font-weight: 850; letter-spacing: .13em; }
+    .project-card h3 { color: var(--green); margin: 12px 0 9px; font-size: 1.17rem; line-height: 1.4; }
+    .project-card p { color: #718078; font-size: .87rem; margin: 0 0 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; margin-bottom: 19px; }
+    .tag { border-radius: 999px; padding: 4px 9px; background: var(--sage-2); color: #56705f; font-size: .7rem; }
+    .detail-btn { align-self: flex-start; border: 0; background: transparent; padding: 0; color: var(--green); font-weight: 800; cursor: pointer; font-size: .85rem; }
+    .detail-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .skills { background: var(--green); color: #f7f4e9; }
+    .skills h2, .skills .section-kicker { color: #f7f4e9; }
+    .skills .section-desc { color: #c4d2c8; }
+    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .skill-card { border: 1px solid rgba(255,255,255,.17); border-radius: 15px; padding: 20px; background: rgba(255,255,255,.055); }
+    .skill-card .symbol { font-size: 1.35rem; }
+    .skill-card h3 { font-size: 1rem; margin: 9px 0 5px; }
+    .skill-card p { color: #c4d2c8; font-size: .81rem; margin: 0; }
+    .timeline { border-left: 1px solid #cbd7ca; margin-left: 8px; padding-left: 27px; display: grid; gap: 25px; }
+    .timeline-item { position: relative; }
+    .timeline-item::before { content: ""; position: absolute; left: -33px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: #78917e; border: 3px solid var(--cream); }
+    .timeline-date { color: #87958a; font-size: .76rem; font-weight: 800; }
+    .timeline-item h3 { margin: 3px 0; color: var(--green); font-size: 1.04rem; }
+    .timeline-item p { color: #718078; font-size: .88rem; margin: 0; }
+    .contact { background: #e8eee4; }
+    .contact-panel { background: var(--paper); border-radius: 22px; padding: 38px; display: flex; align-items: center; justify-content: space-between; gap: 25px; box-shadow: var(--shadow); }
+    .contact-panel h2 { margin-bottom: 10px; }
+    .contact-panel p { color: #718078; margin: 0; }
+    .email { color: var(--green); font-weight: 850; font-size: 1.03rem; }
+    footer { padding: 25px 0; color: #8a958c; font-size: .76rem; text-align: center; }
+    .modal {
+      position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
+      padding: 22px; background: rgba(17, 37, 29, .55);
+    }
+    .modal.open { display: flex; }
+    .modal-panel { width: min(560px, 100%); max-height: min(80vh, 720px); overflow: auto; background: var(--paper); border-radius: 20px; padding: 30px; box-shadow: 0 25px 80px rgba(0,0,0,.2); }
+    .modal-top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
+    .modal-panel h3 { color: var(--green); font-size: 1.45rem; line-height: 1.35; margin: 5px 0 14px; }
+    .modal-panel p, .modal-panel li { color: #647168; font-size: .91rem; }
+    .modal-panel ul { padding-left: 20px; }
+    .modal-close { border: 0; background: var(--sage-2); color: var(--green); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 1.15rem; flex: 0 0 auto; }
+    .fiction-note { color: #8b958c; font-size: .75rem; }
+    @media (max-width: 850px) {
+      .hero { padding-top: 55px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
+      .hero-copy { max-width: 680px; }
+      .scene-wrap { grid-row: 2; }
+      .scene-motion { max-width: 500px; }
+      .about-grid { gap: 30px; }
+      .project-grid { grid-template-columns: 1fr 1fr; }
+      .skill-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 34px, 1120px); }
+      .nav { min-height: 66px; }
+      .brand span { display: none; }
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 18px 24px 22px;
+        background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 13px;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 5px 0; }
+      .hero { padding: 43px 0 55px; }
+      h1 { font-size: clamp(2.55rem, 12vw, 3.55rem); }
+      .hero-copy { font-size: .95rem; }
+      section { padding: 58px 0; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 13px; }
+      .about-grid { grid-template-columns: 1fr; gap: 18px; }
+      .info-list { gap: 9px; }
+      .info-item { padding: 12px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 0; }
+      .skill-grid { gap: 10px; }
+      .skill-card { padding: 15px; }
+      .contact-panel { display: block; padding: 27px 23px; }
+      .contact-panel .btn { margin-top: 20px; }
+      .scene-motion { max-width: 100%; }
+      .modal-panel { padding: 23px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="주 메뉴">
+      <a class="brand" href="#home">CHAEWON PARK <span>PORTFOLIO</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">☰ 메뉴</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#skills">역량</a><a href="#records">활동기록</a><a href="#contact">연락처</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Accounting · Finance · Data</div>
+          <h1>숫자를 읽고,<br><em>가치를 정리하는</em><br>박채원입니다.</h1>
+          <p class="hero-copy">
+            가톨릭대학교 회계학과에서 회계와 재무의 기초를 쌓고 있습니다.
+            꼼꼼한 검토와 체계적인 정리를 바탕으로 <strong>신뢰할 수 있는 숫자와 의사결정</strong>을 만드는 인재를 지향합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="#contact">연락하기</a>
+          </div>
+          <p class="hero-note">※ 본 포트폴리오의 인물 정보, 학력 외 세부 이력, 프로젝트 결과 및 활동 내용은 포트폴리오 예시를 위한 가상 설정입니다.</p>
+        </div>
+
+        <div class="scene-wrap">
+          <div class="scene-motion" id="sceneMotion" aria-label="듀얼 모니터와 둥근 캐릭터가 있는 데이터 작업실 일러스트">
+            <svg viewBox="0 0 560 430" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
+              <title id="sceneTitle">작은 데이터 작업실</title>
+              <desc id="sceneDesc">둥근 캐릭터가 나무 책상 앞에 앉아 듀얼 모니터의 숫자와 그래프를 살펴보고 있습니다. 옆에는 식물과 머그컵이 놓여 있습니다.</desc>
+              <defs>
+                <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf1e6"/><stop offset="1" stop-color="#dce8da"/></linearGradient>
+                <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c99b6a"/><stop offset="1" stop-color="#a9794e"/></linearGradient>
+                <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#254f42"/><stop offset="1" stop-color="#18372f"/></linearGradient>
+                <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+              </defs>
+              <ellipse cx="280" cy="382" rx="220" ry="23" fill="#627d68" opacity=".18" filter="url(#softShadow)"/>
+              <rect x="28" y="20" width="504" height="350" rx="30" fill="url(#wall)"/>
+              <circle cx="455" cy="88" r="39" fill="#f8f3df" opacity=".85"/>
+              <rect x="54" y="49" width="115" height="94" rx="12" fill="#d7e3d4"/>
+              <rect x="63" y="58" width="97" height="76" rx="8" fill="#f7f3e8"/>
+              <path d="M111 58v76M63 96h97" stroke="#d0ddce" stroke-width="5"/>
+              <path d="M76 120c18-30 33-30 49-1 10-18 20-19 29-6" fill="none" stroke="#91aa91" stroke-width="5" stroke-linecap="round"/>
+              <!-- plant -->
+              <path d="M82 288h64l-8 67H90z" fill="#b77f59"/>
+              <path d="M114 291c-6-47-29-57-35-42 1 19 14 31 35 42z" fill="#6d9673"/>
+              <path d="M117 290c3-52 29-64 37-47-3 21-17 37-37 47z" fill="#789f7b"/>
+              <path d="M112 294c-25-35-47-29-43-12 11 15 25 18 43 12z" fill="#8eae86"/>
+              <path d="M116 291c18-33 40-30 39-12-10 15-23 19-39 12z" fill="#5e896b"/>
+              <!-- monitors -->
+              <rect x="164" y="93" width="133" height="111" rx="10" fill="#344b42"/>
+              <rect x="172" y="101" width="117" height="94" rx="5" fill="url(#screen)"/>
+              <rect x="307" y="76" width="145" height="128" rx="10" fill="#344b42"/>
+              <rect x="315" y="84" width="129" height="111" rx="5" fill="url(#screen)"/>
+              <g fill="#dce9d7" opacity=".85">
+                <rect x="183" y="112" width="42" height="4" rx="2"/><rect x="183" y="123" width="82" height="3" rx="1.5" opacity=".5"/>
+                <rect x="183" y="134" width="65" height="3" rx="1.5" opacity=".5"/>
+                <rect x="183" y="153" width="18" height="27" rx="3" fill="#d5ad73"/>
+                <rect x="207" y="145" width="18" height="35" rx="3" fill="#91b59a"/>
+                <rect x="231" y="138" width="18" height="42" rx="3" fill="#d5ad73"/>
+                <rect x="255" y="148" width="18" height="32" rx="3" fill="#91b59a"/>
+                <rect x="327" y="98" width="65" height="4" rx="2"/>
+                <rect x="327" y="110" width="100" height="3" rx="1.5" opacity=".5"/>
+                <rect x="327" y="124" width="42" height="3" rx="1.5" opacity=".5"/>
+              </g>
+              <path d="M327 170l19-18 17 8 21-26 18 12 21-19" fill="none" stroke="#d8b47b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="384" cy="134" r="4" fill="#f2d8a8"/>
+              <path d="M226 204v17m-28 0h56" stroke="#6d7d70" stroke-width="7" stroke-linecap="round"/>
+              <path d="M378 204v17m-28 0h56" stroke="#6d7d70" stroke-width="7" stroke-linecap="round"/>
+              <!-- desk -->
+              <path d="M77 252h408l-18 34H95z" fill="url(#desk)"/>
+              <rect x="91" y="282" width="391" height="18" rx="7" fill="#986a45"/>
+              <path d="M119 299v63m344-63v63" stroke="#9b714d" stroke-width="13" stroke-linecap="round"/>
+              <path d="M110 362h27m312 0h27" stroke="#79563d" stroke-width="7" stroke-linecap="round"/>
+              <!-- character -->
+              <ellipse cx="280" cy="256" rx="62" ry="13" fill="#425c4b" opacity=".15"/>
+              <path d="M231 252c1-43 19-69 49-69s48 26 49 69c-16 15-82 15-98 0z" fill="#d7b58c"/>
+              <circle cx="280" cy="177" r="43" fill="#f1d8b7"/>
+              <ellipse cx="265" cy="176" rx="4" ry="5" fill="#35473c"/>
+              <ellipse cx="295" cy="176" rx="4" ry="5" fill="#35473c"/>
+              <path d="M272 191q8 7 16 0" fill="none" stroke="#bd8b78" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="252" cy="187" r="7" fill="#e6a99b" opacity=".55"/>
+              <circle cx="308" cy="187" r="7" fill="#e6a99b" opacity=".55"/>
+              <path d="M240 218q40 25 80 0" fill="#78977c"/>
+              <path d="M248 230l-18 17m82-17 18 17" stroke="#f1d8b7" stroke-width="13" stroke-linecap="round"/>
+              <!-- keyboard -->
+              <rect x="229" y="256" width="103" height="13" rx="5" fill="#e5e8dc" stroke="#b7c4b5"/>
+              <path d="M240 260h80m-70 4h60" stroke="#aab9a8" stroke-width="2" stroke-linecap="round"/>
+              <!-- mug -->
+              <rect x="410" y="226" width="36" height="34" rx="7" fill="#f6f0df"/>
+              <path d="M446 234q19-4 13 13-4 9-13 7" fill="none" stroke="#f6f0df" stroke-width="6"/>
+              <path d="M418 237h20" stroke="#c4a77d" stroke-width="3" stroke-linecap="round"/>
+              <!-- papers -->
+              <path d="M157 229l44-4 5 31-44 4z" fill="#f6f1e4" stroke="#d8d6c8"/>
+              <path d="M165 236l27-2m-25 9 29-2m-27 9 18-1" stroke="#b7c4b5" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="471" cy="55" r="5" fill="#d4ad79"/>
+              <path d="M462 49l-6-6m21 4 5-8" stroke="#d4ad79" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="scene-caption">숫자와 아이디어가 차곡차곡 쌓이는 작은 데이터 작업실</p>
+          <div class="motion-controls">
+            <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">움직임 멈추기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / ABOUT</div><h2>저를 소개합니다</h2></div>
+          <p class="section-desc">정확함을 기본으로, 업무의 흐름과 숫자에 담긴 의미까지 이해하려고 노력합니다.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>안녕하세요. <strong>가톨릭대학교 회계학과</strong>에서 회계·재무 분야의 전문성을 키우고 있는 박채원입니다.</p>
+            <p>회계 정보는 단순한 숫자의 나열이 아니라 기업의 현재를 설명하고 다음 결정을 돕는 언어라고 생각합니다. 전공 수업과 팀 프로젝트를 통해 자료를 구조화하고 핵심을 전달하는 경험을 쌓고 있습니다.</p>
+            <p>맡은 일은 끝까지 책임지고, 작은 오류도 놓치지 않도록 한 번 더 확인하는 태도를 중요하게 생각합니다. 장기적으로는 정확하고 믿을 수 있는 회계·재무 실무자로 성장하고 싶습니다.</p>
+          </div>
+          <div class="info-list">
+            <div class="info-item"><small>NAME</small><b>박채원 / Chae-won Park</b></div>
+            <div class="info-item"><small>UNIVERSITY</small><b>가톨릭대학교</b></div>
+            <div class="info-item"><small>MAJOR</small><b>회계학과</b></div>
+            <div class="info-item"><small>INTEREST</small><b>기업 회계 · 재무</b></div>
+            <div class="info-item"><small>WORK STYLE</small><b>꼼꼼함 · 책임감</b></div>
+            <div class="info-item"><small>EMAIL</small><b>luciawon916@gmail.com</b></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / PROJECTS</div><h2>주요 프로젝트</h2></div>
+          <p class="section-desc">전공 지식과 자료 분석 경험을 바탕으로 구성한 학습 프로젝트입니다. 카드를 선택하면 상세 내용을 확인할 수 있습니다.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-no">PROJECT 01</div>
+            <h3>다빈치 수술 로봇 사례 분석</h3>
+            <p>인튜이티브 서지컬의 로봇 수술 시스템을 조사하고 기술·산업·경영정보 관점에서 분석한 팀 프로젝트.</p>
+            <div class="tags"><span class="tag">경영정보론</span><span class="tag">사례 분석</span><span class="tag">팀 프로젝트</span></div>
+            <button class="detail-btn" data-project="robot">상세 보기 ↗</button>
+          </article>
+          <article class="project-card">
+            <div class="project-no">PROJECT 02</div>
+            <h3>기업 재무정보 비교 분석</h3>
+            <p>가상의 비교 기업 재무자료를 활용해 주요 재무비율을 계산하고 수익성과 안정성의 차이를 정리한 학습 과제.</p>
+            <div class="tags"><span class="tag">재무회계</span><span class="tag">재무비율</span><span class="tag">데이터 정리</span></div>
+            <button class="detail-btn" data-project="finance">상세 보기 ↗</button>
+          </article>
+          <article class="project-card">
+            <div class="project-no">PROJECT 03</div>
+            <h3>월별 예산 및 비용 관리안</h3>
+            <p>가상의 소규모 사업 운영 데이터를 바탕으로 월별 예산을 구분하고 비용 흐름을 점검하는 관리안을 작성.</p>
+            <div class="tags"><span class="tag">관리회계</span><span class="tag">예산 관리</span><span class="tag">엑셀</span></div>
+            <button class="detail-btn" data-project="budget">상세 보기 ↗</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / CAPABILITIES</div><h2>역량과 강점</h2></div>
+          <p class="section-desc">전공 학습과 과제 수행을 통해 기초를 다지고 있는 역량입니다. 실제 숙련도와 자격을 의미하지 않는 가상 포트폴리오 예시입니다.</p>
+        </div>
+        <div class="skill-grid">
+          <div class="skill-card"><div class="symbol">▤</div><h3>회계 기초 이해</h3><p>재무제표의 구성과 회계 정보의 흐름을 이해하고 학습합니다.</p></div>
+          <div class="skill-card"><div class="symbol">⌕</div><h3>자료 조사·분석</h3><p>다양한 자료를 비교하고 핵심 정보를 선별해 정리합니다.</p></div>
+          <div class="skill-card"><div class="symbol">▦</div><h3>문서 및 데이터 정리</h3><p>표와 문서를 활용해 정보를 일관된 형식으로 구조화합니다.</p></div>
+          <div class="skill-card"><div class="symbol">✓</div><h3>책임감과 꼼꼼함</h3><p>업무 순서를 확인하고 결과물을 재검토하는 태도를 지향합니다.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="records">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">04 / RECORDS</div><h2>활동 기록</h2></div>
+          <p class="section-desc">학업과 프로젝트를 중심으로 정리한 가상 활동 이력입니다.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-date">2026 · 가상 활동</div><h3>경영정보론 팀 프로젝트</h3><p>인튜이티브 서지컬의 다빈치 수술 로봇 사례 조사 및 발표 자료 구성.</p></div>
+          <div class="timeline-item"><div class="timeline-date">2026 · 가상 활동</div><h3>회계·재무 전공 학습</h3><p>재무회계, 관리회계 등 전공 과목을 통해 회계 정보의 작성과 활용 방법 학습.</p></div>
+          <div class="timeline-item"><div class="timeline-date">2025 · 가상 활동</div><h3>전공 기초 역량 강화</h3><p>회계학 전공 기초 및 경영 관련 교과목 이수, 과제와 팀 활동 참여.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-panel">
+        <div>
+          <div class="section-kicker">05 / CONTACT</div>
+          <h2>함께 성장할 기회를 기다립니다.</h2>
+          <p>회계와 재무 분야에서 배우고 기여할 준비가 되어 있습니다.</p>
+          <p class="fiction-note">※ 연락처는 포트폴리오용 가상 이메일 주소입니다.</p>
+        </div>
+        <div>
+          <a class="email" href="mailto:luciawon916@gmail.com">luciawon916@gmail.com</a><br>
+          <a class="btn btn-primary" style="margin-top:14px" href="mailto:luciawon916@gmail.com">이메일 보내기 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">© 2026 CHAEWON PARK · PORTFOLIO SAMPLE · 모든 이력 및 프로젝트 내용은 가상입니다.</div></footer>
+
+  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div><div class="section-kicker" id="modalKicker">PROJECT DETAIL</div><h3 id="modalTitle"></h3></div>
+        <button class="modal-close" id="modalClose" aria-label="상세 보기 닫기">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // 모바일 내비게이션 메뉴
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    // 프로젝트 상세 보기
+    const projectData = {
+      robot: {
+        title: '다빈치 수술 로봇 사례 분석',
+        body: `<p><strong>주제</strong><br>인튜이티브 서지컬(Intuitive Surgical)의 다빈치 수술 로봇 시스템을 중심으로 의료 분야의 로봇 기술과 경영정보시스템의 활용을 분석했습니다.</p>
+          <p><strong>수행 내용</strong></p><ul><li>다빈치 수술 로봇의 구성과 작동 방식, 의료 현장에서의 활용 사례 조사</li><li>수술 데이터와 디지털 기술이 의료 서비스 및 업무 프로세스에 미치는 영향 정리</li><li>기술 도입의 기대 효과와 비용·교육·운영 측면의 고려 사항 비교</li><li>조사 내용을 발표 흐름에 맞춰 구조화하고 팀원들과 분석 결과 공유</li></ul>
+          <p><strong>배운 점</strong><br>기술 자체뿐 아니라 도입 비용, 운영 효율성, 데이터 관리 등 여러 요소를 함께 살펴야 기업과 조직의 의사결정을 이해할 수 있다는 점을 배웠습니다.</p>
+          <p class="fiction-note">※ 수업 프로젝트의 주제와 활동을 바탕으로 구성한 가상 포트폴리오 서술입니다.</p>`
+      },
+      finance: {
+        title: '기업 재무정보 비교 분석',
+        body: `<p><strong>주제</strong><br>학습용 가상 기업 A·B의 재무자료를 비교해 재무 상태와 경영 성과를 살펴보는 과제입니다.</p>
+          <p><strong>수행 내용</strong></p><ul><li>가상의 재무상태표와 손익계산서 항목 분류</li><li>유동비율, 부채비율, 영업이익률 등 기초 재무비율 계산</li><li>기업별 수치 차이와 해석상 유의점을 표로 정리</li></ul>
+          <p><strong>배운 점</strong><br>비율을 계산하는 데서 끝나지 않고 산출 근거와 비교 기준을 함께 제시해야 정보가 더 정확하게 전달된다는 점을 익혔습니다.</p>
+          <p class="fiction-note">※ 기업과 수치, 수행 결과는 모두 가상 설정입니다.</p>`
+      },
+      budget: {
+        title: '월별 예산 및 비용 관리안',
+        body: `<p><strong>주제</strong><br>가상의 사업 운영 데이터를 이용해 월별 예산 항목을 구성하고 계획 대비 실제 비용을 확인하는 관리회계 학습 과제입니다.</p>
+          <p><strong>수행 내용</strong></p><ul><li>고정비와 변동비 등 비용 항목 구분</li><li>월별 예산표와 실적 비교표 구성</li><li>차이 발생 항목을 확인하고 원인 점검 순서 제안</li></ul>
+          <p><strong>배운 점</strong><br>예산은 단순한 지출 한도가 아니라 계획과 실적의 차이를 파악하고 다음 의사결정에 활용하는 관리 도구라는 점을 이해했습니다.</p>
+          <p class="fiction-note">※ 사업 데이터와 과제 결과는 모두 가상 설정입니다.</p>`
+      }
+    };
+    const modal = document.getElementById('projectModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBody = document.getElementById('modalBody');
+    const modalClose = document.getElementById('modalClose');
+    document.querySelectorAll('[data-project]').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = projectData[button.dataset.project];
+        if (!item) return;
+        modalTitle.textContent = item.title;
+        modalBody.innerHTML = item.body;
+        modal.classList.add('open');
+        modalClose.focus();
+      });
+    });
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+
+    // 작업실 일러스트 모션: 시간 기반 requestAnimationFrame
+    const scene = document.getElementById('sceneMotion');
+    const motionToggle = document.getElementById('motionToggle');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const mobileQuery = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 700px)');
+    let pausedByUser = false;
+    let pageVisible = !document.hidden;
+    let pointerX = 0, pointerY = 0;
+    let currentX = 0, currentY = 0, currentTilt = 0;
+    let frameId = null;
+    let startTime = null;
+    let lastTime = 0;
+    let scrollY = window.scrollY;
+    let running = false;
+
+    function motionAllowed() {
+      return !pausedByUser && !reducedMotion.matches && pageVisible;
+    }
+    function updateToggle() {
+      const stopped = pausedByUser || reducedMotion.matches;
+      motionToggle.textContent = stopped ? '움직임 재생하기' : '움직임 멈추기';
+      motionToggle.setAttribute('aria-pressed', String(stopped));
+    }
+    function stopLoop() {
+      if (frameId !== null) cancelAnimationFrame(frameId);
+      frameId = null;
+      running = false;
+    }
+    function resetScene() {
+      scene.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+      currentX = currentY = currentTilt = 0;
+    }
+    function animate(timestamp) {
+      if (!motionAllowed()) {
+        stopLoop();
+        resetScene();
+        return;
+      }
+      if (startTime === null) startTime = timestamp;
+      const elapsed = timestamp - startTime;
+      const delta = lastTime ? Math.min((timestamp - lastTime) / 1000, 0.05) : 0;
+      lastTime = timestamp;
+
+      // 7초 주기, 위아래 약 5px 부유
+      const floatY = Math.sin((elapsed / 7000) * Math.PI * 2) * 5;
+
+      // PC에서만 포인터를 따라 미세하게 이동하고 최대 4도 기울임
+      const isMobile = mobileQuery.matches;
+      const targetX = isMobile ? 0 : pointerX * 7;
+      const targetY = isMobile ? 0 : pointerY * 5;
+      const targetTilt = isMobile ? 0 : pointerX * 4;
+
+      // 프레임률에 덜 민감한 지수형 보간
+      const ease = 1 - Math.exp(-delta * 5);
+      currentX += (targetX - currentX) * ease;
+      currentY += (targetY - currentY) * ease;
+      currentTilt += (targetTilt - currentTilt) * ease;
+
+      // 스크롤 위치에 따라 최대 20px 위로 이동
+      const scrollOffset = -Math.min(Math.max(scrollY * 0.045, 0), 20);
+      const y = floatY + currentY + scrollOffset;
+      scene.style.transform =
+        `translate3d(${currentX.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${currentTilt.toFixed(2)}deg)`;
+      frameId = requestAnimationFrame(animate);
+    }
+    function startLoop() {
+      if (running || !motionAllowed()) return;
+      running = true;
+      startTime = null;
+      lastTime = 0;
+      frameId = requestAnimationFrame(animate);
+    }
+    motionToggle.addEventListener('click', () => {
+      pausedByUser = !pausedByUser;
+      updateToggle();
+      if (motionAllowed()) startLoop();
+      else { stopLoop(); resetScene(); }
+    });
+    window.addEventListener('pointermove', event => {
+      if (mobileQuery.matches) return;
+      const rect = scene.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      pointerX = Math.max(-1, Math.min(1, (event.clientX - centerX) / (window.innerWidth * .55)));
+      pointerY = Math.max(-1, Math.min(1, (event.clientY - centerY) / (window.innerHeight * .55)));
+    }, { passive: true });
+    window.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
+    window.addEventListener('scroll', () => {
+      scrollY = window.scrollY;
+      if (motionAllowed()) startLoop();
+    }, { passive: true });
+    document.addEventListener('visibilitychange', () => {
+      pageVisible = !document.hidden;
+      if (pageVisible && motionAllowed()) startLoop();
+      else { stopLoop(); resetScene(); }
+    });
+    function onMotionPreferenceChange() {
+      updateToggle();
+      if (motionAllowed()) startLoop();
+      else { stopLoop(); resetScene(); }
+    }
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionPreferenceChange);
+    else reducedMotion.addListener(onMotionPreferenceChange);
+    mobileQuery.addEventListener?.('change', () => {
+      pointerX = pointerY = 0;
+      if (motionAllowed()) startLoop();
+    });
+    updateToggle();
+    if (motionAllowed()) startLoop();
+  </script>
+</body>
+</html>

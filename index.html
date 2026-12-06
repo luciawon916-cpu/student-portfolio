@@ -11,558 +11,515 @@
       --cream: #f5f1e7;
       --paper: #fffdf7;
       --green: #173f32;
-      --green-2: #285b49;
-      --sage: #dce6d8;
+      --green-2: #285746;
+      --sage: #dce5d8;
       --sage-2: #edf1e8;
-      --ink: #26352e;
-      --muted: #718078;
-      --line: #dce2d7;
-      --accent: #d5a66d;
-      --shadow: 0 18px 45px rgba(28, 59, 46, .09);
+      --ink: #26352d;
+      --muted: #738076;
+      --line: #dce1d6;
+      --shadow: 0 18px 45px rgba(35, 59, 45, .09);
+      --radius: 24px;
     }
     * { box-sizing: border-box; }
-    html { scroll-behavior: auto; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      margin: 0; background: var(--cream); color: var(--ink);
-      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      line-height: 1.7; word-break: keep-all;
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", sans-serif;
+      line-height: 1.7;
+      word-break: keep-all;
     }
     a { color: inherit; text-decoration: none; }
     button { font: inherit; }
-    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
-    .topbar {
-      position: sticky; top: 0; z-index: 20; background: rgba(245,241,231,.92);
-      backdrop-filter: blur(12px); border-bottom: 1px solid rgba(23,63,50,.09);
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(245, 241, 231, .91);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(23, 63, 50, .09);
     }
-    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { color: var(--green); font-weight: 850; letter-spacing: -.04em; font-size: 1.2rem; }
-    .brand span { color: #9aab9e; font-weight: 500; font-size: .78rem; margin-left: 8px; letter-spacing: .04em; }
-    .nav-links { display: flex; align-items: center; gap: 27px; font-size: .9rem; color: #52635a; }
-    .nav-links a:hover { color: var(--green); }
-    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--paper); color: var(--green); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
-    .hero { padding: 82px 0 76px; }
-    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 44px; }
-    .eyebrow { color: var(--green-2); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { color: var(--green); font-size: clamp(2.6rem, 5vw, 4.65rem); line-height: 1.13; letter-spacing: -.065em; margin: 17px 0 22px; }
-    h1 em { font-style: normal; color: #78917e; }
-    .hero-copy { max-width: 540px; color: #5e6c63; font-size: 1.04rem; }
+    .nav-wrap {
+      width: min(1120px, calc(100% - 48px)); margin: auto;
+      min-height: 76px; display: flex; align-items: center;
+      justify-content: space-between; gap: 24px;
+    }
+    .brand { color: var(--green); font-weight: 850; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand span { color: #829783; font-weight: 500; font-size: .78rem; margin-left: 8px; letter-spacing: .08em; }
+    .nav-links { display: flex; align-items: center; gap: 27px; }
+    .nav-links a { font-size: .9rem; color: #526157; transition: color .2s; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: var(--paper);
+      color: var(--green); border-radius: 12px; padding: 8px 12px; cursor: pointer;
+    }
+    main { overflow: clip; }
+    .container { width: min(1120px, calc(100% - 48px)); margin: auto; }
+    .hero { padding: 76px 0 68px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 42px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green-2); font-size: .82rem; font-weight: 750; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: #8ba28e; }
+    h1 { margin: 18px 0 18px; color: var(--green); font-size: clamp(2.7rem, 5.2vw, 4.65rem); line-height: 1.13; letter-spacing: -.065em; }
+    h1 em { font-style: normal; color: #78917b; }
+    .hero-copy { max-width: 520px; color: #657268; font-size: 1.03rem; }
     .hero-copy strong { color: var(--green); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      border: 1px solid var(--green); border-radius: 999px; padding: 12px 20px;
-      cursor: pointer; font-weight: 750; font-size: .9rem; transition: background .2s, color .2s;
+      display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+      border: 1px solid var(--green); border-radius: 999px; padding: 11px 19px;
+      font-size: .9rem; font-weight: 750; cursor: pointer; transition: background .2s, color .2s, transform .2s;
     }
-    .btn-primary { background: var(--green); color: white; }
-    .btn-primary:hover { background: var(--green-2); }
-    .btn-outline { color: var(--green); background: transparent; }
-    .btn-outline:hover { background: var(--sage); }
-    .hero-note { margin-top: 22px; color: #8a958c; font-size: .78rem; }
-    .scene-wrap { min-width: 0; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--green); color: #fffdf7; }
+    .btn-primary:hover { background: #285746; }
+    .btn-outline { background: transparent; color: var(--green); }
+    .btn-outline:hover { background: var(--sage-2); }
+
+    /* 작업실 일러스트 */
     .scene-motion {
-      width: 100%; max-width: 530px; margin: 0 auto; transform-origin: center;
-      will-change: transform; touch-action: pan-y; overflow: visible;
+      position: relative; width: 100%; max-width: 520px; margin-inline: auto;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      transform-origin: 50% 55%; will-change: transform;
+      contain: layout paint;
     }
-    .scene-motion svg { display: block; width: 100%; height: auto; overflow: visible; }
-    .scene-caption { color: #738177; font-size: .78rem; text-align: center; margin: 9px 10px 0; }
-    .motion-controls { display: flex; justify-content: center; margin-top: 12px; }
+    .scene-frame {
+      padding: 14px; border-radius: 32px; background: linear-gradient(145deg, #fffdf7, #e7eadf);
+      box-shadow: 0 25px 55px rgba(31, 64, 48, .13), inset 0 1px 0 rgba(255,255,255,.9);
+      border: 1px solid rgba(255,255,255,.8);
+    }
+    .scene-frame svg { display: block; width: 100%; height: auto; border-radius: 23px; }
+    .scene-caption { margin: 14px 5px 0; color: #788478; font-size: .82rem; text-align: center; }
+    .scene-controls { display: flex; justify-content: center; margin-top: 13px; }
     .motion-toggle {
-      background: transparent; color: var(--green-2); border: 1px solid #cbd7ca;
-      border-radius: 999px; padding: 7px 13px; font-size: .78rem; cursor: pointer;
+      border: 1px solid #cbd6c9; background: rgba(255,253,247,.82); color: var(--green);
+      border-radius: 999px; padding: 8px 14px; font-size: .78rem; font-weight: 700; cursor: pointer;
     }
-    .motion-toggle:hover { background: var(--sage-2); }
-    section { padding: 78px 0; }
-    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
-    .section-kicker { color: #829286; font-size: .75rem; font-weight: 850; letter-spacing: .15em; }
-    h2 { margin: 6px 0 0; color: var(--green); font-size: clamp(1.8rem, 3vw, 2.55rem); letter-spacing: -.05em; line-height: 1.2; }
-    .section-desc { color: var(--muted); max-width: 470px; font-size: .92rem; margin: 0; }
-    .about { background: var(--paper); }
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
-    .about-text { color: #647168; }
+    .motion-toggle:hover { background: #e9efe6; }
+
+    section { padding: 76px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-kicker { color: #829783; font-size: .76rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 5px 0 0; color: var(--green); font-size: clamp(1.8rem, 3.2vw, 2.55rem); letter-spacing: -.055em; line-height: 1.2; }
+    .section-desc { color: var(--muted); font-size: .9rem; max-width: 420px; margin: 0; }
+    .about-band { background: var(--paper); border-block: 1px solid #e9e9df; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
+    .about-label { color: #849385; font-size: .8rem; font-weight: 800; letter-spacing: .12em; }
+    .about-text { margin: 0; font-size: 1.08rem; color: #5e6b60; }
     .about-text strong { color: var(--green); }
-    .info-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
-    .info-item { padding: 15px 17px; background: var(--sage-2); border-radius: 13px; }
-    .info-item small { display: block; color: #829087; font-size: .72rem; margin-bottom: 3px; }
-    .info-item b { color: var(--green); font-size: .91rem; }
-    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .project-card {
-      display: flex; flex-direction: column; background: var(--paper); border: 1px solid #e8e9df;
-      border-radius: 18px; padding: 24px; min-height: 290px; box-shadow: 0 8px 25px rgba(28,59,46,.035);
+    .info-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .pill { background: var(--sage-2); color: #496452; border-radius: 999px; padding: 7px 12px; font-size: .8rem; font-weight: 700; }
+
+    .hobby-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .hobby-card, .skill-card, .record-card {
+      background: var(--paper); border: 1px solid #e8e9df; border-radius: var(--radius); box-shadow: var(--shadow);
     }
-    .project-no { color: #9aab9e; font-size: .75rem; font-weight: 850; letter-spacing: .13em; }
-    .project-card h3 { color: var(--green); margin: 12px 0 9px; font-size: 1.17rem; line-height: 1.4; }
-    .project-card p { color: #718078; font-size: .87rem; margin: 0 0 18px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; margin-bottom: 19px; }
-    .tag { border-radius: 999px; padding: 4px 9px; background: var(--sage-2); color: #56705f; font-size: .7rem; }
-    .detail-btn { align-self: flex-start; border: 0; background: transparent; padding: 0; color: var(--green); font-weight: 800; cursor: pointer; font-size: .85rem; }
-    .detail-btn:hover { text-decoration: underline; text-underline-offset: 4px; }
-    .skills { background: var(--green); color: #f7f4e9; }
-    .skills h2, .skills .section-kicker { color: #f7f4e9; }
-    .skills .section-desc { color: #c4d2c8; }
-    .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    .skill-card { border: 1px solid rgba(255,255,255,.17); border-radius: 15px; padding: 20px; background: rgba(255,255,255,.055); }
-    .skill-card .symbol { font-size: 1.35rem; }
-    .skill-card h3 { font-size: 1rem; margin: 9px 0 5px; }
-    .skill-card p { color: #c4d2c8; font-size: .81rem; margin: 0; }
-    .timeline { border-left: 1px solid #cbd7ca; margin-left: 8px; padding-left: 27px; display: grid; gap: 25px; }
-    .timeline-item { position: relative; }
-    .timeline-item::before { content: ""; position: absolute; left: -33px; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: #78917e; border: 3px solid var(--cream); }
-    .timeline-date { color: #87958a; font-size: .76rem; font-weight: 800; }
-    .timeline-item h3 { margin: 3px 0; color: var(--green); font-size: 1.04rem; }
-    .timeline-item p { color: #718078; font-size: .88rem; margin: 0; }
-    .contact { background: #e8eee4; }
-    .contact-panel { background: var(--paper); border-radius: 22px; padding: 38px; display: flex; align-items: center; justify-content: space-between; gap: 25px; box-shadow: var(--shadow); }
-    .contact-panel h2 { margin-bottom: 10px; }
-    .contact-panel p { color: #718078; margin: 0; }
-    .email { color: var(--green); font-weight: 850; font-size: 1.03rem; }
-    footer { padding: 25px 0; color: #8a958c; font-size: .76rem; text-align: center; }
-    .modal {
-      position: fixed; inset: 0; z-index: 50; display: none; align-items: center; justify-content: center;
-      padding: 22px; background: rgba(17, 37, 29, .55);
+    .hobby-card { padding: 25px; min-height: 230px; }
+    .hobby-icon { width: 48px; height: 48px; display: grid; place-items: center; background: var(--sage-2); border-radius: 16px; font-size: 1.45rem; }
+    .hobby-card h3 { margin: 18px 0 7px; color: var(--green); font-size: 1.13rem; }
+    .hobby-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .detail {
+      display: none; margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--line);
+      color: #657268; font-size: .85rem;
     }
-    .modal.open { display: flex; }
-    .modal-panel { width: min(560px, 100%); max-height: min(80vh, 720px); overflow: auto; background: var(--paper); border-radius: 20px; padding: 30px; box-shadow: 0 25px 80px rgba(0,0,0,.2); }
-    .modal-top { display: flex; justify-content: space-between; gap: 20px; align-items: start; }
-    .modal-panel h3 { color: var(--green); font-size: 1.45rem; line-height: 1.35; margin: 5px 0 14px; }
-    .modal-panel p, .modal-panel li { color: #647168; font-size: .91rem; }
-    .modal-panel ul { padding-left: 20px; }
-    .modal-close { border: 0; background: var(--sage-2); color: var(--green); border-radius: 50%; width: 36px; height: 36px; cursor: pointer; font-size: 1.15rem; flex: 0 0 auto; }
-    .fiction-note { color: #8b958c; font-size: .75rem; }
-    @media (max-width: 850px) {
+    .detail.is-open { display: block; }
+    .detail-btn { margin-top: 15px; padding: 0; border: 0; background: transparent; color: var(--green-2); font-weight: 800; font-size: .82rem; cursor: pointer; }
+    .detail-btn:hover { text-decoration: underline; }
+
+    .skills-band { background: #e9eee5; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .skill-card { padding: 23px; box-shadow: none; background: rgba(255,253,247,.82); }
+    .skill-card h3 { margin: 0 0 8px; color: var(--green); font-size: 1.02rem; }
+    .skill-card p { margin: 0; color: #69776b; font-size: .88rem; }
+    .skill-tag { display: inline-block; margin-top: 15px; color: #6c826f; background: #edf2e9; padding: 5px 9px; border-radius: 8px; font-size: .72rem; font-weight: 800; }
+    .records { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
+    .record-card { padding: 23px 25px; box-shadow: none; }
+    .record-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .record-type { color: #819281; font-size: .73rem; font-weight: 850; letter-spacing: .1em; }
+    .record-date { color: #929b91; font-size: .77rem; }
+    .record-card h3 { color: var(--green); font-size: 1.06rem; margin: 10px 0 5px; }
+    .record-card p { margin: 0; color: #6d796f; font-size: .87rem; }
+
+    .contact-band { background: var(--green); color: #f9f7ef; }
+    .contact-band h2 { color: #fffdf7; }
+    .contact-band .section-kicker { color: #b8c9b6; }
+    .contact-inner { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
+    .contact-copy { color: #d1ddd0; max-width: 480px; margin: 15px 0 0; }
+    .contact-mail { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255,255,255,.42); border-radius: 999px; padding: 13px 18px; color: #fffdf7; font-weight: 750; white-space: nowrap; }
+    .contact-mail:hover { background: rgba(255,255,255,.1); }
+    footer { padding: 22px 24px; text-align: center; color: #9aa69a; background: #123328; font-size: .76rem; }
+
+    @media (max-width: 820px) {
       .hero { padding-top: 55px; }
-      .hero-grid { grid-template-columns: 1fr; gap: 30px; }
-      .hero-copy { max-width: 680px; }
-      .scene-wrap { grid-row: 2; }
+      .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+      .hero-content { text-align: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
       .scene-motion { max-width: 500px; }
-      .about-grid { gap: 30px; }
-      .project-grid { grid-template-columns: 1fr 1fr; }
-      .skill-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 15px; }
+      .hobby-grid, .skill-grid { grid-template-columns: 1fr 1fr; }
+      .contact-inner { align-items: start; flex-direction: column; }
     }
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 34px, 1120px); }
-      .nav { min-height: 66px; }
+    @media (max-width: 600px) {
+      .nav-wrap, .container { width: min(100% - 36px, 520px); }
+      .nav-wrap { min-height: 66px; }
       .brand span { display: none; }
       .menu-toggle { display: inline-flex; }
       .nav-links {
-        display: none; position: absolute; top: 65px; left: 0; right: 0; padding: 18px 24px 22px;
-        background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 13px;
+        display: none; position: absolute; top: 65px; left: 0; right: 0;
+        padding: 18px 24px 22px; background: var(--paper); border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: stretch; gap: 13px;
       }
-      .nav-links.open { display: flex; }
+      .nav-links.is-open { display: flex; }
       .nav-links a { padding: 5px 0; }
-      .hero { padding: 43px 0 55px; }
-      h1 { font-size: clamp(2.55rem, 12vw, 3.55rem); }
-      .hero-copy { font-size: .95rem; }
-      section { padding: 58px 0; }
-      .section-head { display: block; }
-      .section-desc { margin-top: 13px; }
-      .about-grid { grid-template-columns: 1fr; gap: 18px; }
-      .info-list { gap: 9px; }
-      .info-item { padding: 12px; }
-      .project-grid { grid-template-columns: 1fr; }
-      .project-card { min-height: 0; }
-      .skill-grid { gap: 10px; }
-      .skill-card { padding: 15px; }
-      .contact-panel { display: block; padding: 27px 23px; }
-      .contact-panel .btn { margin-top: 20px; }
-      .scene-motion { max-width: 100%; }
-      .modal-panel { padding: 23px; }
+      .hero { padding: 48px 0 52px; }
+      h1 { font-size: clamp(2.55rem, 13vw, 3.5rem); }
+      .hero-copy { font-size: .96rem; }
+      section { padding: 59px 0; }
+      .section-head { align-items: start; flex-direction: column; gap: 10px; }
+      .hobby-grid, .skill-grid, .records { grid-template-columns: 1fr; }
+      .hobby-card { min-height: 0; }
+      .scene-frame { padding: 9px; border-radius: 24px; }
+      .scene-frame svg { border-radius: 17px; }
+      .contact-mail { font-size: .86rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <nav class="nav wrap" aria-label="주 메뉴">
-      <a class="brand" href="#home">CHAEWON PARK <span>PORTFOLIO</span></a>
-      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="메뉴 열기">☰ 메뉴</button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">소개</a><a href="#projects">프로젝트</a><a href="#skills">역량</a><a href="#records">활동기록</a><a href="#contact">연락처</a>
-      </div>
-    </nav>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="박채원 포트폴리오 홈">CHAEWON<span>PORTFOLIO</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="navLinks">메뉴 ☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="주요 메뉴">
+        <a href="#about">소개</a><a href="#hobbies">취미</a><a href="#skills">역량</a><a href="#records">활동기록</a><a href="#contact">연락처</a>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Accounting · Finance · Data</div>
-          <h1>숫자를 읽고,<br><em>가치를 정리하는</em><br>박채원입니다.</h1>
-          <p class="hero-copy">
-            가톨릭대학교 회계학과에서 회계와 재무의 기초를 쌓고 있습니다.
-            꼼꼼한 검토와 체계적인 정리를 바탕으로 <strong>신뢰할 수 있는 숫자와 의사결정</strong>을 만드는 인재를 지향합니다.
-          </p>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="eyebrow">Accounting · Finance</span>
+          <h1>숫자를 꼼꼼하게,<br><em>가능성은 넓게.</em></h1>
+          <p class="hero-copy">안녕하세요. 가톨릭대학교 회계학과에서 회계와 재무의 기초를 배우고 있는 <strong>박채원</strong>입니다. 정확함과 꾸준함을 바탕으로 기업의 숫자를 이해하고, 신뢰할 수 있는 업무를 해내는 사람으로 성장하고 싶습니다.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">프로젝트 보기 <span aria-hidden="true">↗</span></a>
-            <a class="btn btn-outline" href="#contact">연락하기</a>
+            <a class="btn btn-primary" href="#about">포트폴리오 보기 <span aria-hidden="true">↘</span></a>
+            <a class="btn btn-outline" href="mailto:luciawon916@gmail.com">이메일 보내기</a>
           </div>
-          <p class="hero-note">※ 본 포트폴리오의 인물 정보, 학력 외 세부 이력, 프로젝트 결과 및 활동 내용은 포트폴리오 예시를 위한 가상 설정입니다.</p>
         </div>
 
-        <div class="scene-wrap">
-          <div class="scene-motion" id="sceneMotion" aria-label="듀얼 모니터와 둥근 캐릭터가 있는 데이터 작업실 일러스트">
+        <div class="scene-motion" id="sceneMotion">
+          <div class="scene-frame">
             <svg viewBox="0 0 560 430" role="img" aria-labelledby="sceneTitle sceneDesc" xmlns="http://www.w3.org/2000/svg">
-              <title id="sceneTitle">작은 데이터 작업실</title>
-              <desc id="sceneDesc">둥근 캐릭터가 나무 책상 앞에 앉아 듀얼 모니터의 숫자와 그래프를 살펴보고 있습니다. 옆에는 식물과 머그컵이 놓여 있습니다.</desc>
+              <title id="sceneTitle">귀여운 데이터 작업실</title>
+              <desc id="sceneDesc">나무 책상 위에 듀얼 모니터와 둥근 캐릭터, 머그컵이 있고 옆에는 초록 식물이 놓여 있는 따뜻한 작업실 그림입니다.</desc>
               <defs>
-                <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf1e6"/><stop offset="1" stop-color="#dce8da"/></linearGradient>
-                <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c99b6a"/><stop offset="1" stop-color="#a9794e"/></linearGradient>
-                <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#254f42"/><stop offset="1" stop-color="#18372f"/></linearGradient>
-                <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="9"/></filter>
+                <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5f0e4"/><stop offset="1" stop-color="#e5eadf"/></linearGradient>
+                <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c99b6d"/><stop offset="1" stop-color="#a9784e"/></linearGradient>
+                <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dce9df"/><stop offset="1" stop-color="#b8cdbd"/></linearGradient>
+                <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#526b57" flood-opacity=".16"/></filter>
               </defs>
-              <ellipse cx="280" cy="382" rx="220" ry="23" fill="#627d68" opacity=".18" filter="url(#softShadow)"/>
-              <rect x="28" y="20" width="504" height="350" rx="30" fill="url(#wall)"/>
-              <circle cx="455" cy="88" r="39" fill="#f8f3df" opacity=".85"/>
-              <rect x="54" y="49" width="115" height="94" rx="12" fill="#d7e3d4"/>
-              <rect x="63" y="58" width="97" height="76" rx="8" fill="#f7f3e8"/>
-              <path d="M111 58v76M63 96h97" stroke="#d0ddce" stroke-width="5"/>
-              <path d="M76 120c18-30 33-30 49-1 10-18 20-19 29-6" fill="none" stroke="#91aa91" stroke-width="5" stroke-linecap="round"/>
-              <!-- plant -->
-              <path d="M82 288h64l-8 67H90z" fill="#b77f59"/>
-              <path d="M114 291c-6-47-29-57-35-42 1 19 14 31 35 42z" fill="#6d9673"/>
-              <path d="M117 290c3-52 29-64 37-47-3 21-17 37-37 47z" fill="#789f7b"/>
-              <path d="M112 294c-25-35-47-29-43-12 11 15 25 18 43 12z" fill="#8eae86"/>
-              <path d="M116 291c18-33 40-30 39-12-10 15-23 19-39 12z" fill="#5e896b"/>
-              <!-- monitors -->
-              <rect x="164" y="93" width="133" height="111" rx="10" fill="#344b42"/>
-              <rect x="172" y="101" width="117" height="94" rx="5" fill="url(#screen)"/>
-              <rect x="307" y="76" width="145" height="128" rx="10" fill="#344b42"/>
-              <rect x="315" y="84" width="129" height="111" rx="5" fill="url(#screen)"/>
-              <g fill="#dce9d7" opacity=".85">
-                <rect x="183" y="112" width="42" height="4" rx="2"/><rect x="183" y="123" width="82" height="3" rx="1.5" opacity=".5"/>
-                <rect x="183" y="134" width="65" height="3" rx="1.5" opacity=".5"/>
-                <rect x="183" y="153" width="18" height="27" rx="3" fill="#d5ad73"/>
-                <rect x="207" y="145" width="18" height="35" rx="3" fill="#91b59a"/>
-                <rect x="231" y="138" width="18" height="42" rx="3" fill="#d5ad73"/>
-                <rect x="255" y="148" width="18" height="32" rx="3" fill="#91b59a"/>
-                <rect x="327" y="98" width="65" height="4" rx="2"/>
-                <rect x="327" y="110" width="100" height="3" rx="1.5" opacity=".5"/>
-                <rect x="327" y="124" width="42" height="3" rx="1.5" opacity=".5"/>
+              <rect width="560" height="430" rx="24" fill="url(#wall)"/>
+              <circle cx="455" cy="82" r="43" fill="#f8e6b9" opacity=".55"/>
+              <path d="M0 330 Q140 305 280 330 T560 320 V430 H0Z" fill="#e2e8dc"/>
+              <rect x="34" y="35" width="105" height="76" rx="9" fill="#fffdf7" filter="url(#softShadow)"/>
+              <path d="M51 58h69M51 72h49M51 86h58" stroke="#9aaf99" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="117" cy="48" r="6" fill="#d5a66d"/>
+              <g transform="translate(42 205)" filter="url(#softShadow)">
+                <path d="M36 76Q12 42 25 12Q53 28 47 65Q53 24 81 7Q92 44 55 75" fill="#7f9d7c"/>
+                <path d="M42 78Q-1 52 4 28Q37 34 48 72Q33 28 54 0Q79 31 53 75" fill="#a5b99a"/>
+                <path d="M18 76h54l-7 51H25Z" fill="#c88f69"/>
+                <path d="M18 76h54" stroke="#a87353" stroke-width="5" stroke-linecap="round"/>
               </g>
-              <path d="M327 170l19-18 17 8 21-26 18 12 21-19" fill="none" stroke="#d8b47b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-              <circle cx="384" cy="134" r="4" fill="#f2d8a8"/>
-              <path d="M226 204v17m-28 0h56" stroke="#6d7d70" stroke-width="7" stroke-linecap="round"/>
-              <path d="M378 204v17m-28 0h56" stroke="#6d7d70" stroke-width="7" stroke-linecap="round"/>
-              <!-- desk -->
-              <path d="M77 252h408l-18 34H95z" fill="url(#desk)"/>
-              <rect x="91" y="282" width="391" height="18" rx="7" fill="#986a45"/>
-              <path d="M119 299v63m344-63v63" stroke="#9b714d" stroke-width="13" stroke-linecap="round"/>
-              <path d="M110 362h27m312 0h27" stroke="#79563d" stroke-width="7" stroke-linecap="round"/>
-              <!-- character -->
-              <ellipse cx="280" cy="256" rx="62" ry="13" fill="#425c4b" opacity=".15"/>
-              <path d="M231 252c1-43 19-69 49-69s48 26 49 69c-16 15-82 15-98 0z" fill="#d7b58c"/>
-              <circle cx="280" cy="177" r="43" fill="#f1d8b7"/>
-              <ellipse cx="265" cy="176" rx="4" ry="5" fill="#35473c"/>
-              <ellipse cx="295" cy="176" rx="4" ry="5" fill="#35473c"/>
-              <path d="M272 191q8 7 16 0" fill="none" stroke="#bd8b78" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="252" cy="187" r="7" fill="#e6a99b" opacity=".55"/>
-              <circle cx="308" cy="187" r="7" fill="#e6a99b" opacity=".55"/>
-              <path d="M240 218q40 25 80 0" fill="#78977c"/>
-              <path d="M248 230l-18 17m82-17 18 17" stroke="#f1d8b7" stroke-width="13" stroke-linecap="round"/>
-              <!-- keyboard -->
-              <rect x="229" y="256" width="103" height="13" rx="5" fill="#e5e8dc" stroke="#b7c4b5"/>
-              <path d="M240 260h80m-70 4h60" stroke="#aab9a8" stroke-width="2" stroke-linecap="round"/>
-              <!-- mug -->
-              <rect x="410" y="226" width="36" height="34" rx="7" fill="#f6f0df"/>
-              <path d="M446 234q19-4 13 13-4 9-13 7" fill="none" stroke="#f6f0df" stroke-width="6"/>
-              <path d="M418 237h20" stroke="#c4a77d" stroke-width="3" stroke-linecap="round"/>
-              <!-- papers -->
-              <path d="M157 229l44-4 5 31-44 4z" fill="#f6f1e4" stroke="#d8d6c8"/>
-              <path d="M165 236l27-2m-25 9 29-2m-27 9 18-1" stroke="#b7c4b5" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="471" cy="55" r="5" fill="#d4ad79"/>
-              <path d="M462 49l-6-6m21 4 5-8" stroke="#d4ad79" stroke-width="3" stroke-linecap="round"/>
+              <g filter="url(#softShadow)">
+                <rect x="150" y="105" width="158" height="112" rx="10" fill="#334c41"/>
+                <rect x="158" y="113" width="142" height="96" rx="5" fill="url(#screen)"/>
+                <rect x="323" y="91" width="153" height="126" rx="10" fill="#334c41"/>
+                <rect x="331" y="99" width="137" height="110" rx="5" fill="#edf1e7"/>
+                <path d="M226 217v21m-23 3h46M399 217v21m-23 3h46" stroke="#65786b" stroke-width="8" stroke-linecap="round"/>
+                <path d="M174 136h50M174 149h80M174 162h38" stroke="#73927b" stroke-width="5" stroke-linecap="round"/>
+                <rect x="174" y="177" width="105" height="19" rx="4" fill="#c5d8c8"/>
+                <path d="M348 181v-40m0 40 18-16m-18 16-17-12" stroke="#789b80" stroke-width="5" stroke-linecap="round"/>
+                <path d="M358 181v-17m0 17 17-10" stroke="#d2ad73" stroke-width="5" stroke-linecap="round"/>
+                <rect x="343" y="116" width="104" height="8" rx="4" fill="#d9e2d6"/>
+              </g>
+              <path d="M94 267Q280 250 493 267L477 292Q281 278 80 294Z" fill="url(#wood)" filter="url(#softShadow)"/>
+              <path d="M113 290h13v104h-13zm347 0h13v104h-13z" fill="#956b4d"/>
+              <path d="M99 394h378" stroke="#b9895e" stroke-width="9" stroke-linecap="round"/>
+              <path d="M213 279h128l-10 13H224Z" fill="#e9e9dc" stroke="#aeb8a8" stroke-width="2"/>
+              <path d="M229 284h96" stroke="#b8c5b6" stroke-width="3" stroke-dasharray="5 5"/>
+              <g transform="translate(270 225)" filter="url(#softShadow)">
+                <ellipse cx="0" cy="35" rx="35" ry="9" fill="#6d806c" opacity=".18"/>
+                <path d="M-30 5Q-35-24-12-31Q0-43 17-29Q36-16 29 8Q26 33 0 34Q-26 34-30 5Z" fill="#f7f0d9" stroke="#d7cdb5" stroke-width="2"/>
+                <circle cx="-10" cy="0" r="2.8" fill="#53675a"/><circle cx="10" cy="0" r="2.8" fill="#53675a"/>
+                <path d="M-5 10q5 5 10 0" fill="none" stroke="#c58e7b" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="-18" cy="8" r="4" fill="#e8b7a7" opacity=".75"/><circle cx="18" cy="8" r="4" fill="#e8b7a7" opacity=".75"/>
+                <path d="M-19-27l-9-12 18 4m28 8 10-12-18 4" fill="#f7f0d9" stroke="#d7cdb5" stroke-width="2" stroke-linejoin="round"/>
+              </g>
+              <g transform="translate(405 252)" filter="url(#softShadow)">
+                <rect x="0" y="0" width="42" height="40" rx="8" fill="#f8f6ed" stroke="#cbd5c7" stroke-width="2"/>
+                <path d="M42 9h7q13 0 8 14q-3 8-15 7" fill="none" stroke="#cbd5c7" stroke-width="5"/>
+                <path d="M12 15q9-10 18 0q-9 9-18 0Z" fill="#91a98f"/>
+                <path d="M21 9v13" stroke="#66866d" stroke-width="2"/>
+              </g>
+              <rect x="145" y="303" width="66" height="42" rx="5" fill="#fffdf7" transform="rotate(-7 145 303)"/>
+              <path d="M155 316l43-5m-41 14 30-4m-28 12 37-5" stroke="#a7b8a4" stroke-width="3" stroke-linecap="round"/>
+              <path d="M465 55q12-17 24 0q-12 13-24 0Z" fill="#b1c4a9" opacity=".8"/>
             </svg>
           </div>
-          <p class="scene-caption">숫자와 아이디어가 차곡차곡 쌓이는 작은 데이터 작업실</p>
-          <div class="motion-controls">
+          <p class="scene-caption">차분한 공간에서 숫자를 정리하고, 작은 아이디어를 차곡차곡 쌓아가는 나만의 데이터 작업실</p>
+          <div class="scene-controls">
             <button class="motion-toggle" id="motionToggle" type="button" aria-pressed="false">움직임 멈추기</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="about" id="about">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">01 / ABOUT</div><h2>저를 소개합니다</h2></div>
-          <p class="section-desc">정확함을 기본으로, 업무의 흐름과 숫자에 담긴 의미까지 이해하려고 노력합니다.</p>
-        </div>
-        <div class="about-grid">
-          <div class="about-text">
-            <p>안녕하세요. <strong>가톨릭대학교 회계학과</strong>에서 회계·재무 분야의 전문성을 키우고 있는 박채원입니다.</p>
-            <p>회계 정보는 단순한 숫자의 나열이 아니라 기업의 현재를 설명하고 다음 결정을 돕는 언어라고 생각합니다. 전공 수업과 팀 프로젝트를 통해 자료를 구조화하고 핵심을 전달하는 경험을 쌓고 있습니다.</p>
-            <p>맡은 일은 끝까지 책임지고, 작은 오류도 놓치지 않도록 한 번 더 확인하는 태도를 중요하게 생각합니다. 장기적으로는 정확하고 믿을 수 있는 회계·재무 실무자로 성장하고 싶습니다.</p>
-          </div>
-          <div class="info-list">
-            <div class="info-item"><small>NAME</small><b>박채원 / Chae-won Park</b></div>
-            <div class="info-item"><small>UNIVERSITY</small><b>가톨릭대학교</b></div>
-            <div class="info-item"><small>MAJOR</small><b>회계학과</b></div>
-            <div class="info-item"><small>INTEREST</small><b>기업 회계 · 재무</b></div>
-            <div class="info-item"><small>WORK STYLE</small><b>꼼꼼함 · 책임감</b></div>
-            <div class="info-item"><small>EMAIL</small><b>luciawon916@gmail.com</b></div>
-          </div>
+    <section class="about-band" id="about">
+      <div class="container about-grid">
+        <div><span class="section-kicker">01 · About me</span><h2>차분하게 배우고,<br>꼼꼼하게 성장합니다.</h2></div>
+        <div>
+          <p class="about-text">저는 <strong>가톨릭대학교 회계학과</strong>에 재학 중인 박채원입니다. 회계와 재무 분야에 관심을 가지고 전공 지식을 쌓고 있으며, 숫자 속 정보를 정확하게 읽고 정리하는 역량을 기르고 있습니다. 새로운 내용을 꾸준히 익히고 맡은 일을 끝까지 확인하는 태도로 기업 회계·재무 직무에 필요한 기본기를 다져가고 있습니다.</p>
+          <div class="info-pills"><span class="pill">가톨릭대학교</span><span class="pill">회계학과</span><span class="pill">기업 회계</span><span class="pill">재무 직무 관심</span></div>
         </div>
       </div>
     </section>
 
-    <section id="projects">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">02 / PROJECTS</div><h2>주요 프로젝트</h2></div>
-          <p class="section-desc">전공 지식과 자료 분석 경험을 바탕으로 구성한 학습 프로젝트입니다. 카드를 선택하면 상세 내용을 확인할 수 있습니다.</p>
-        </div>
-        <div class="project-grid">
-          <article class="project-card">
-            <div class="project-no">PROJECT 01</div>
-            <h3>다빈치 수술 로봇 사례 분석</h3>
-            <p>인튜이티브 서지컬의 로봇 수술 시스템을 조사하고 기술·산업·경영정보 관점에서 분석한 팀 프로젝트.</p>
-            <div class="tags"><span class="tag">경영정보론</span><span class="tag">사례 분석</span><span class="tag">팀 프로젝트</span></div>
-            <button class="detail-btn" data-project="robot">상세 보기 ↗</button>
+    <section id="hobbies">
+      <div class="container">
+        <div class="section-head"><div><span class="section-kicker">02 · My interests</span><h2>일상 속 작은 취향</h2></div><p class="section-desc">좋아하는 것을 모으고 경험하는 과정에서 저만의 관찰력과 취향을 만들어갑니다.</p></div>
+        <div class="hobby-grid">
+          <article class="hobby-card">
+            <div class="hobby-icon" aria-hidden="true">🐰</div>
+            <h3>캐릭터 인형 모으기</h3>
+            <p>좋아하는 캐릭터의 인형과 소품을 하나씩 모으는 취미입니다.</p>
+            <div class="detail" id="detail-dolls">개성 있고 귀여운 캐릭터를 좋아합니다. 작은 차이와 디테일을 살펴보고 마음에 드는 아이템을 신중하게 고르는 편입니다.</div>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="detail-dolls">자세히 보기 +</button>
           </article>
-          <article class="project-card">
-            <div class="project-no">PROJECT 02</div>
-            <h3>기업 재무정보 비교 분석</h3>
-            <p>가상의 비교 기업 재무자료를 활용해 주요 재무비율을 계산하고 수익성과 안정성의 차이를 정리한 학습 과제.</p>
-            <div class="tags"><span class="tag">재무회계</span><span class="tag">재무비율</span><span class="tag">데이터 정리</span></div>
-            <button class="detail-btn" data-project="finance">상세 보기 ↗</button>
+          <article class="hobby-card">
+            <div class="hobby-icon" aria-hidden="true">🫧</div>
+            <h3>향수 모으기</h3>
+            <p>깨끗한 비누 향과 머스크 계열의 향을 탐색하고 기록합니다.</p>
+            <div class="detail" id="detail-perfume">향마다 다른 분위기와 잔향을 비교하는 것을 좋아합니다. 계절과 상황에 어울리는 향을 찾아 나만의 향 취향을 넓혀가고 있습니다.</div>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="detail-perfume">자세히 보기 +</button>
           </article>
-          <article class="project-card">
-            <div class="project-no">PROJECT 03</div>
-            <h3>월별 예산 및 비용 관리안</h3>
-            <p>가상의 소규모 사업 운영 데이터를 바탕으로 월별 예산을 구분하고 비용 흐름을 점검하는 관리안을 작성.</p>
-            <div class="tags"><span class="tag">관리회계</span><span class="tag">예산 관리</span><span class="tag">엑셀</span></div>
-            <button class="detail-btn" data-project="budget">상세 보기 ↗</button>
+          <article class="hobby-card">
+            <div class="hobby-icon" aria-hidden="true">🍰</div>
+            <h3>디저트 맛집 다니기</h3>
+            <p>새로운 디저트를 맛보고 마음에 드는 공간을 찾아다닙니다.</p>
+            <div class="detail" id="detail-dessert">디저트의 맛뿐 아니라 모양, 식감, 공간의 분위기까지 살펴보는 편입니다. 방문한 곳과 인상 깊었던 메뉴를 기억해두는 것도 즐거움입니다.</div>
+            <button class="detail-btn" type="button" aria-expanded="false" aria-controls="detail-dessert">자세히 보기 +</button>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="skills" id="skills">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="section-kicker">03 / CAPABILITIES</div><h2>역량과 강점</h2></div>
-          <p class="section-desc">전공 학습과 과제 수행을 통해 기초를 다지고 있는 역량입니다. 실제 숙련도와 자격을 의미하지 않는 가상 포트폴리오 예시입니다.</p>
-        </div>
+    <section class="skills-band" id="skills">
+      <div class="container">
+        <div class="section-head"><div><span class="section-kicker">03 · Strengths</span><h2>기초부터 쌓아가는 역량</h2></div><p class="section-desc">현재 학습 중인 내용과 업무 태도를 중심으로 정리했습니다.</p></div>
         <div class="skill-grid">
-          <div class="skill-card"><div class="symbol">▤</div><h3>회계 기초 이해</h3><p>재무제표의 구성과 회계 정보의 흐름을 이해하고 학습합니다.</p></div>
-          <div class="skill-card"><div class="symbol">⌕</div><h3>자료 조사·분석</h3><p>다양한 자료를 비교하고 핵심 정보를 선별해 정리합니다.</p></div>
-          <div class="skill-card"><div class="symbol">▦</div><h3>문서 및 데이터 정리</h3><p>표와 문서를 활용해 정보를 일관된 형식으로 구조화합니다.</p></div>
-          <div class="skill-card"><div class="symbol">✓</div><h3>책임감과 꼼꼼함</h3><p>업무 순서를 확인하고 결과물을 재검토하는 태도를 지향합니다.</p></div>
+          <article class="skill-card"><h3>회계 기초 이해</h3><p>회계원리와 전공 수업을 바탕으로 재무정보의 구조와 회계 처리의 기본 원리를 학습하고 있습니다.</p><span class="skill-tag">Accounting Basics</span></article>
+          <article class="skill-card"><h3>꼼꼼한 자료 정리</h3><p>정보를 항목별로 구분하고 누락이나 오류가 없는지 다시 확인하는 습관을 중요하게 생각합니다.</p><span class="skill-tag">Accuracy</span></article>
+          <article class="skill-card"><h3>꾸준한 학습 태도</h3><p>낯선 개념도 순서대로 정리하고 반복해서 익히며 이해도를 높이려고 노력합니다.</p><span class="skill-tag">Consistency</span></article>
+          <article class="skill-card"><h3>기초 문서 활용</h3><p>과제와 학습 자료를 작성·정리하며 문서 구성과 정보 전달 방법을 익히고 있습니다.</p><span class="skill-tag">Documentation</span></article>
+          <article class="skill-card"><h3>관찰과 비교</h3><p>취미 활동에서도 여러 요소를 비교하고 특징을 기록하며 세부적인 차이를 살펴봅니다.</p><span class="skill-tag">Observation</span></article>
+          <article class="skill-card"><h3>책임감 있는 마무리</h3><p>맡은 일의 진행 상황을 확인하고 정해진 기준에 맞춰 마무리하는 태도를 지향합니다.</p><span class="skill-tag">Responsibility</span></article>
         </div>
       </div>
     </section>
 
     <section id="records">
-      <div class="wrap">
+      <div class="container">
         <div class="section-head">
-          <div><div class="section-kicker">04 / RECORDS</div><h2>활동 기록</h2></div>
-          <p class="section-desc">학업과 프로젝트를 중심으로 정리한 가상 활동 이력입니다.</p>
+          <div><span class="section-kicker">04 · Activity log</span><h2>활동 기록</h2></div>
+          <p class="section-desc">현재 별도로 기재할 대외활동이나 프로젝트 경험은 없습니다.</p>
         </div>
-        <div class="timeline">
-          <div class="timeline-item"><div class="timeline-date">2026 · 가상 활동</div><h3>경영정보론 팀 프로젝트</h3><p>인튜이티브 서지컬의 다빈치 수술 로봇 사례 조사 및 발표 자료 구성.</p></div>
-          <div class="timeline-item"><div class="timeline-date">2026 · 가상 활동</div><h3>회계·재무 전공 학습</h3><p>재무회계, 관리회계 등 전공 과목을 통해 회계 정보의 작성과 활용 방법 학습.</p></div>
-          <div class="timeline-item"><div class="timeline-date">2025 · 가상 활동</div><h3>전공 기초 역량 강화</h3><p>회계학 전공 기초 및 경영 관련 교과목 이수, 과제와 팀 활동 참여.</p></div>
+        <div class="record-card">
+          <div class="record-top"><span class="record-type">CURRENT FOCUS</span><span class="record-date">재학 중</span></div>
+          <h3>회계·재무 전공 학습</h3>
+          <p>가톨릭대학교 회계학과에서 전공 수업을 통해 회계와 재무의 기초를 배우고 있습니다. 앞으로 수업과 실습을 통해 배운 내용을 차근차근 정리하고, 관련 경험을 쌓아갈 계획입니다.</p>
         </div>
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="wrap contact-panel">
+    <section class="contact-band" id="contact">
+      <div class="container contact-inner">
         <div>
-          <div class="section-kicker">05 / CONTACT</div>
+          <span class="section-kicker">05 · Contact</span>
           <h2>함께 성장할 기회를 기다립니다.</h2>
-          <p>회계와 재무 분야에서 배우고 기여할 준비가 되어 있습니다.</p>
-          <p class="fiction-note">※ 연락처는 포트폴리오용 가상 이메일 주소입니다.</p>
+          <p class="contact-copy">기업 회계와 재무 분야를 향해 꾸준히 배우고 성장하겠습니다. 아래 이메일로 연락하실 수 있습니다.</p>
         </div>
-        <div>
-          <a class="email" href="mailto:luciawon916@gmail.com">luciawon916@gmail.com</a><br>
-          <a class="btn btn-primary" style="margin-top:14px" href="mailto:luciawon916@gmail.com">이메일 보내기 ↗</a>
-        </div>
+        <a class="contact-mail" href="mailto:luciawon916@gmail.com"><span aria-hidden="true">✉</span> luciawon916@gmail.com</a>
       </div>
     </section>
   </main>
 
-  <footer><div class="wrap">© 2026 CHAEWON PARK · PORTFOLIO SAMPLE · 모든 이력 및 프로젝트 내용은 가상입니다.</div></footer>
-
-  <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-panel">
-      <div class="modal-top">
-        <div><div class="section-kicker" id="modalKicker">PROJECT DETAIL</div><h3 id="modalTitle"></h3></div>
-        <button class="modal-close" id="modalClose" aria-label="상세 보기 닫기">×</button>
-      </div>
-      <div id="modalBody"></div>
-    </div>
-  </div>
+  <footer>© 2026 CHAEWON PARK · PORTFOLIO</footer>
 
   <script>
-    // 모바일 내비게이션 메뉴
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => {
-      const isOpen = navLinks.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-      menuToggle.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
-    });
-    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      navLinks.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    }));
+    (() => {
+      const scene = document.getElementById('sceneMotion');
+      const motionButton = document.getElementById('motionToggle');
+      const menuButton = document.getElementById('menuToggle');
+      const nav = document.getElementById('navLinks');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const coarsePointer = window.matchMedia('(pointer: coarse)');
 
-    // 프로젝트 상세 보기
-    const projectData = {
-      robot: {
-        title: '다빈치 수술 로봇 사례 분석',
-        body: `<p><strong>주제</strong><br>인튜이티브 서지컬(Intuitive Surgical)의 다빈치 수술 로봇 시스템을 중심으로 의료 분야의 로봇 기술과 경영정보시스템의 활용을 분석했습니다.</p>
-          <p><strong>수행 내용</strong></p><ul><li>다빈치 수술 로봇의 구성과 작동 방식, 의료 현장에서의 활용 사례 조사</li><li>수술 데이터와 디지털 기술이 의료 서비스 및 업무 프로세스에 미치는 영향 정리</li><li>기술 도입의 기대 효과와 비용·교육·운영 측면의 고려 사항 비교</li><li>조사 내용을 발표 흐름에 맞춰 구조화하고 팀원들과 분석 결과 공유</li></ul>
-          <p><strong>배운 점</strong><br>기술 자체뿐 아니라 도입 비용, 운영 효율성, 데이터 관리 등 여러 요소를 함께 살펴야 기업과 조직의 의사결정을 이해할 수 있다는 점을 배웠습니다.</p>
-          <p class="fiction-note">※ 수업 프로젝트의 주제와 활동을 바탕으로 구성한 가상 포트폴리오 서술입니다.</p>`
-      },
-      finance: {
-        title: '기업 재무정보 비교 분석',
-        body: `<p><strong>주제</strong><br>학습용 가상 기업 A·B의 재무자료를 비교해 재무 상태와 경영 성과를 살펴보는 과제입니다.</p>
-          <p><strong>수행 내용</strong></p><ul><li>가상의 재무상태표와 손익계산서 항목 분류</li><li>유동비율, 부채비율, 영업이익률 등 기초 재무비율 계산</li><li>기업별 수치 차이와 해석상 유의점을 표로 정리</li></ul>
-          <p><strong>배운 점</strong><br>비율을 계산하는 데서 끝나지 않고 산출 근거와 비교 기준을 함께 제시해야 정보가 더 정확하게 전달된다는 점을 익혔습니다.</p>
-          <p class="fiction-note">※ 기업과 수치, 수행 결과는 모두 가상 설정입니다.</p>`
-      },
-      budget: {
-        title: '월별 예산 및 비용 관리안',
-        body: `<p><strong>주제</strong><br>가상의 사업 운영 데이터를 이용해 월별 예산 항목을 구성하고 계획 대비 실제 비용을 확인하는 관리회계 학습 과제입니다.</p>
-          <p><strong>수행 내용</strong></p><ul><li>고정비와 변동비 등 비용 항목 구분</li><li>월별 예산표와 실적 비교표 구성</li><li>차이 발생 항목을 확인하고 원인 점검 순서 제안</li></ul>
-          <p><strong>배운 점</strong><br>예산은 단순한 지출 한도가 아니라 계획과 실적의 차이를 파악하고 다음 의사결정에 활용하는 관리 도구라는 점을 이해했습니다.</p>
-          <p class="fiction-note">※ 사업 데이터와 과제 결과는 모두 가상 설정입니다.</p>`
+      let userPaused = false;
+      let rafId = null;
+      let lastTime = 0;
+      let pointerX = 0, pointerY = 0;
+      let currentX = 0, currentY = 0, currentTilt = 0;
+      let scrollY = window.scrollY || 0;
+      let pageHidden = document.hidden;
+      let motionAllowed = !reduceMotion.matches;
+
+      const FLOAT_AMPLITUDE = 3;
+      const FLOAT_PERIOD = 7000;
+
+      function shouldAnimate() {
+        return motionAllowed && !userPaused && !pageHidden;
       }
-    };
-    const modal = document.getElementById('projectModal');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalBody = document.getElementById('modalBody');
-    const modalClose = document.getElementById('modalClose');
-    document.querySelectorAll('[data-project]').forEach(button => {
-      button.addEventListener('click', () => {
-        const item = projectData[button.dataset.project];
-        if (!item) return;
-        modalTitle.textContent = item.title;
-        modalBody.innerHTML = item.body;
-        modal.classList.add('open');
-        modalClose.focus();
-      });
-    });
-    function closeModal() {
-      modal.classList.remove('open');
-    }
-    modalClose.addEventListener('click', closeModal);
-    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
 
-    // 작업실 일러스트 모션: 시간 기반 requestAnimationFrame
-    const scene = document.getElementById('sceneMotion');
-    const motionToggle = document.getElementById('motionToggle');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const mobileQuery = window.matchMedia('(hover: none), (pointer: coarse), (max-width: 700px)');
-    let pausedByUser = false;
-    let pageVisible = !document.hidden;
-    let pointerX = 0, pointerY = 0;
-    let currentX = 0, currentY = 0, currentTilt = 0;
-    let frameId = null;
-    let startTime = null;
-    let lastTime = 0;
-    let scrollY = window.scrollY;
-    let running = false;
+      function updateButton() {
+        if (!motionAllowed) {
+          motionButton.disabled = true;
+          motionButton.textContent = '모션 감소 설정 적용 중';
+          motionButton.setAttribute('aria-pressed', 'true');
+          return;
+        }
 
-    function motionAllowed() {
-      return !pausedByUser && !reducedMotion.matches && pageVisible;
-    }
-    function updateToggle() {
-      const stopped = pausedByUser || reducedMotion.matches;
-      motionToggle.textContent = stopped ? '움직임 재생하기' : '움직임 멈추기';
-      motionToggle.setAttribute('aria-pressed', String(stopped));
-    }
-    function stopLoop() {
-      if (frameId !== null) cancelAnimationFrame(frameId);
-      frameId = null;
-      running = false;
-    }
-    function resetScene() {
-      scene.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
-      currentX = currentY = currentTilt = 0;
-    }
-    function animate(timestamp) {
-      if (!motionAllowed()) {
-        stopLoop();
+        motionButton.disabled = false;
+        const stopped = userPaused || pageHidden;
+        motionButton.textContent = stopped ? '움직임 시작하기' : '움직임 멈추기';
+        motionButton.setAttribute('aria-pressed', String(stopped));
+      }
+
+      function resetScene() {
+        scene.style.transform = 'translate3d(0, 0, 0) rotate(0deg)';
+        currentX = currentY = currentTilt = 0;
+      }
+
+      function stopLoop() {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+        rafId = null;
+        lastTime = 0;
         resetScene();
-        return;
+        updateButton();
       }
-      if (startTime === null) startTime = timestamp;
-      const elapsed = timestamp - startTime;
-      const delta = lastTime ? Math.min((timestamp - lastTime) / 1000, 0.05) : 0;
-      lastTime = timestamp;
 
-      // 7초 주기, 위아래 약 5px 부유
-      const floatY = Math.sin((elapsed / 7000) * Math.PI * 2) * 5;
+      function startLoop() {
+        if (!shouldAnimate() || rafId !== null) return;
+        updateButton();
+        rafId = requestAnimationFrame(frame);
+      }
 
-      // PC에서만 포인터를 따라 미세하게 이동하고 최대 4도 기울임
-      const isMobile = mobileQuery.matches;
-      const targetX = isMobile ? 0 : pointerX * 7;
-      const targetY = isMobile ? 0 : pointerY * 5;
-      const targetTilt = isMobile ? 0 : pointerX * 4;
+      function frame(timestamp) {
+        rafId = null;
 
-      // 프레임률에 덜 민감한 지수형 보간
-      const ease = 1 - Math.exp(-delta * 5);
-      currentX += (targetX - currentX) * ease;
-      currentY += (targetY - currentY) * ease;
-      currentTilt += (targetTilt - currentTilt) * ease;
+        if (!shouldAnimate()) {
+          stopLoop();
+          return;
+        }
 
-      // 스크롤 위치에 따라 최대 20px 위로 이동
-      const scrollOffset = -Math.min(Math.max(scrollY * 0.045, 0), 20);
-      const y = floatY + currentY + scrollOffset;
-      scene.style.transform =
-        `translate3d(${currentX.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${currentTilt.toFixed(2)}deg)`;
-      frameId = requestAnimationFrame(animate);
-    }
-    function startLoop() {
-      if (running || !motionAllowed()) return;
-      running = true;
-      startTime = null;
-      lastTime = 0;
-      frameId = requestAnimationFrame(animate);
-    }
-    motionToggle.addEventListener('click', () => {
-      pausedByUser = !pausedByUser;
-      updateToggle();
-      if (motionAllowed()) startLoop();
-      else { stopLoop(); resetScene(); }
-    });
-    window.addEventListener('pointermove', event => {
-      if (mobileQuery.matches) return;
-      const rect = scene.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      pointerX = Math.max(-1, Math.min(1, (event.clientX - centerX) / (window.innerWidth * .55)));
-      pointerY = Math.max(-1, Math.min(1, (event.clientY - centerY) / (window.innerHeight * .55)));
-    }, { passive: true });
-    window.addEventListener('pointerleave', () => { pointerX = 0; pointerY = 0; });
-    window.addEventListener('scroll', () => {
-      scrollY = window.scrollY;
-      if (motionAllowed()) startLoop();
-    }, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      pageVisible = !document.hidden;
-      if (pageVisible && motionAllowed()) startLoop();
-      else { stopLoop(); resetScene(); }
-    });
-    function onMotionPreferenceChange() {
-      updateToggle();
-      if (motionAllowed()) startLoop();
-      else { stopLoop(); resetScene(); }
-    }
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', onMotionPreferenceChange);
-    else reducedMotion.addListener(onMotionPreferenceChange);
-    mobileQuery.addEventListener?.('change', () => {
-      pointerX = pointerY = 0;
-      if (motionAllowed()) startLoop();
-    });
-    updateToggle();
-    if (motionAllowed()) startLoop();
+        if (!lastTime) lastTime = timestamp;
+
+        const elapsed = timestamp;
+        const floatY = Math.sin((elapsed / FLOAT_PERIOD) * Math.PI * 2) * FLOAT_AMPLITUDE;
+
+        const maxMouseShift = coarsePointer.matches ? 0 : 3;
+        const targetX = pointerX * maxMouseShift;
+        const targetY = pointerY * maxMouseShift;
+        const targetTilt = coarsePointer.matches ? 0 : pointerX * 4;
+
+        const scrollShift = Math.min(Math.max(scrollY * 0.035, 0), 20);
+        const ease = 0.075;
+
+        currentX += (targetX - currentX) * ease;
+        currentY += (targetY - currentY) * ease;
+        currentTilt += (targetTilt - currentTilt) * ease;
+
+        scene.style.transform =
+          `translate3d(${currentX.toFixed(2)}px, ${(floatY + currentY - scrollShift).toFixed(2)}px, 0) rotate(${currentTilt.toFixed(2)}deg)`;
+
+        lastTime = timestamp;
+        rafId = requestAnimationFrame(frame);
+      }
+
+      function refreshMotion() {
+        if (shouldAnimate()) startLoop();
+        else stopLoop();
+      }
+
+      motionButton.addEventListener('click', () => {
+        userPaused = !userPaused;
+        refreshMotion();
+      });
+
+      window.addEventListener('pointermove', (event) => {
+        if (coarsePointer.matches || !shouldAnimate()) return;
+
+        const rect = scene.getBoundingClientRect();
+        const nx = (event.clientX - (rect.left + rect.width / 2)) / Math.max(rect.width / 2, 1);
+        const ny = (event.clientY - (rect.top + rect.height / 2)) / Math.max(rect.height / 2, 1);
+
+        pointerX = Math.max(-1, Math.min(1, nx));
+        pointerY = Math.max(-1, Math.min(1, ny));
+      }, { passive: true });
+
+      window.addEventListener('pointerleave', () => {
+        pointerX = 0;
+        pointerY = 0;
+      });
+
+      window.addEventListener('scroll', () => {
+        scrollY = window.scrollY || 0;
+      }, { passive: true });
+
+      document.addEventListener('visibilitychange', () => {
+        pageHidden = document.hidden;
+        refreshMotion();
+      });
+
+      reduceMotion.addEventListener?.('change', (event) => {
+        motionAllowed = !event.matches;
+        refreshMotion();
+      });
+
+      coarsePointer.addEventListener?.('change', () => {
+        pointerX = pointerY = 0;
+      });
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('is-open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
+        menuButton.textContent = isOpen ? '닫기 ×' : '메뉴 ☰';
+      });
+
+      nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          nav.classList.remove('is-open');
+          menuButton.setAttribute('aria-expanded', 'false');
+          menuButton.textContent = '메뉴 ☰';
+        });
+      });
+
+      document.querySelectorAll('.detail-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          const detail = document.getElementById(button.getAttribute('aria-controls'));
+          const open = detail.classList.toggle('is-open');
+
+          button.setAttribute('aria-expanded', String(open));
+          button.textContent = open ? '접기 −' : '자세히 보기 +';
+        });
+      });
+
+      refreshMotion();
+      updateButton();
+    })();
   </script>
 </body>
 </html>
